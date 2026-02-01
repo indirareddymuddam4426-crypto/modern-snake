@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Realistic Snake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div class="hud">
+        <div class="score-container-left">
+            <div class="score-box">
+                <div class="label">SCORE</div>
+                <div class="value" id="score">0</div>
+            </div>
+            <div class="score-box">
+                <div class="label">HIGH SCORE</div>
+                <div class="value" id="highScore">0</div>
+            </div>
+        </div>
+
+        <div class="controls-top-right">
+            <button id="pauseBtn" class="btn-icon" title="Pause Game (Space)">
+                <i class="fas fa-pause"></i>
+            </button>
+            <button id="restartHudBtn" class="btn-icon" title="Restart Game (R)">
+                <i class="fas fa-redo"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="overlay">
+        <div class="modal">
+            <h1>REAL SNAKE</h1>
+            <p>Full Screen Edition</p>
+            <div class="controls-info">Arrow Keys to Slither</div>
+            <button id="startBtn" class="btn-neon">INITIALIZE</button>
+        </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pauseScreen" class="overlay hidden">
+        <div class="modal">
+            <h1>PAUSED</h1>
+            <button id="resumeBtn" class="btn-neon">RESUME</button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="overlay hidden">
+        <div class="modal">
+            <h1 class="danger">DEAD</h1>
+            <p>Snake Terminated</p>
+            <div class="final-score">Score: <span id="finalScore">0</span></div>
+            <button id="restartBtn" class="btn-neon">RETRY</button>
+        </div>
+    </div>
+    <!-- App Mode -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Mobile Controls -->
+    <!-- Styled as transparent neon overlay for App-like feel -->
+    <div class="mobile-controls"
+        style="position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 15px; z-index: 20000; -webkit-user-select: none; user-select: none;">
+
+        <button id="btnUp" class="control-btn"
+            style="width: 75px; height: 75px; background: rgba(15, 23, 42, 0.6); border: 2px solid #4ade80; border-radius: 50%; color: #4ade80; font-size: 2.2rem; display: flex; justify-content: center; align-items: center; touch-action: manipulation; backdrop-filter: blur(5px); box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);">
+            ⬆️
+        </button>
+
+        <div class="horizontal-controls" style="display: flex; gap: 30px;">
+            <button id="btnLeft" class="control-btn"
+                style="width: 75px; height: 75px; background: rgba(15, 23, 42, 0.6); border: 2px solid #4ade80; border-radius: 50%; color: #4ade80; font-size: 2.2rem; display: flex; justify-content: center; align-items: center; touch-action: manipulation; backdrop-filter: blur(5px); box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);">
+                ⬅️
+            </button>
+            <button id="btnDown" class="control-btn"
+                style="width: 75px; height: 75px; background: rgba(15, 23, 42, 0.6); border: 2px solid #4ade80; border-radius: 50%; color: #4ade80; font-size: 2.2rem; display: flex; justify-content: center; align-items: center; touch-action: manipulation; backdrop-filter: blur(5px); box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);">
+                ⬇️
+            </button>
+            <button id="btnRight" class="control-btn"
+                style="width: 75px; height: 75px; background: rgba(15, 23, 42, 0.6); border: 2px solid #4ade80; border-radius: 50%; color: #4ade80; font-size: 2.2rem; display: flex; justify-content: center; align-items: center; touch-action: manipulation; backdrop-filter: blur(5px); box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);">
+                ➡️
+            </button>
+        </div>
+    </div>
+
+
+    <script src="script.js?v=6"></script>
+    <script>
+        // Force check
+        window.onload = function () {
+            if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                // Alert removed to not annoy user, visuals should be enough
+                console.log("Mobile detected");
+            }
+        }
+    </script>
+</body>
+
+</html>
